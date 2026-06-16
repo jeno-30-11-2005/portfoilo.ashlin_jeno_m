@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ashlin Jeno M | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #060810;
+      --surface-color: #0d1120;
+      --surface-light: #111827;
+      --cyan: #6ee7f7;
+      --purple: #a78bfa;
+      --pink: #f472b6;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --font-body: 'Space Grotesk', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Particle Canvas */
+    #particle-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Typography */
+    h1, h2, h3 { font-weight: 700; line-height: 1.2; }
+    h2 { font-size: 2.5rem; margin-bottom: 2rem; text-align: center; }
+    .gradient-text {
+      background: linear-gradient(90deg, var(--cyan), var(--purple), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+    }
+    .mono { font-family: var(--font-mono); }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(13, 17, 32, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 100;
+      border-bottom: 1px solid rgba(110, 231, 247, 0.1);
+    }
+    .nav-logo { font-size: 1.5rem; font-weight: 700; color: var(--cyan); text-decoration: none;}
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { color: var(--text-main); text-decoration: none; font-weight: 600; transition: color 0.3s; }
+    .nav-links a:hover { color: var(--cyan); }
+
+    /* Sections */
+    section { padding: 6rem 5%; max-w: 1400px; margin: 0 auto; }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+      padding-top: 8rem;
+    }
+    .hero-left { flex: 1; }
+    .hero-right {
+      flex: 1;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Hero Left */
+    .badge-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: rgba(110, 231, 247, 0.1);
+      border: 1px solid rgba(110, 231, 247, 0.2);
+      border-radius: 999px;
+      font-size: 0.875rem;
+      color: var(--cyan);
+      margin-bottom: 1.5rem;
+    }
+    .badge-open .dot {
+      width: 8px; height: 8px;
+      background: var(--cyan);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    .hero-heading { font-size: 4rem; margin-bottom: 1rem; }
+    .hero-subtitle { font-size: 1.25rem; color: var(--text-muted); margin-bottom: 2rem; max-w: 600px; }
+    
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2.5rem; }
+    .skill-tag {
+      padding: 0.4rem 1rem;
+      background: var(--surface-light);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    
+    .hero-cta { display: flex; gap: 1rem; }
+    .btn {
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .btn-primary {
+      background: var(--cyan);
+      color: #000;
+      border: none;
+      box-shadow: 0 4px 15px rgba(110, 231, 247, 0.3);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(110, 231, 247, 0.4); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    /* Hero Right */
+    .photo-frame {
+      width: 340px; height: 380px;
+      border-radius: 20px;
+      position: relative;
+      z-index: 10;
+      border: 1px solid rgba(110, 231, 247, 0.5);
+      box-shadow: 0 0 30px rgba(110, 231, 247, 0.2);
+      overflow: hidden;
+      background: var(--surface-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+    }
+    .photo-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0; left: 0;
+      z-index: 2;
+    }
+    .photo-placeholder {
+      padding: 2rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      z-index: 1;
+    }
+    .radial-glow {
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(110, 231, 247, 0.15) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      animation: glowPulse 4s ease-in-out infinite;
+    }
+    
+    .floating-badge {
+      position: absolute;
+      background: rgba(13, 17, 32, 0.8);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(110, 231, 247, 0.3);
+      padding: 0.75rem 1.25rem;
+      border-radius: 12px;
+      font-weight: 600;
+      z-index: 20;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      animation: float 4s ease-in-out infinite;
+    }
+    .fb-1 { top: 20px; right: -40px; animation-delay: 0s; }
+    .fb-2 { bottom: 40px; left: -50px; animation-delay: 2s; }
+
+    /* Corner Brackets */
+    .brackets {
+      position: absolute;
+      width: 100%; height: 100%;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 15;
+    }
+    .bracket {
+      position: absolute;
+      width: 30px; height: 30px;
+      border-color: var(--cyan);
+      border-style: solid;
+      border-width: 0;
+    }
+    .tl { top: -10px; left: -10px; border-top-width: 2px; border-left-width: 2px; border-top-left-radius: 10px; }
+    .tr { top: -10px; right: -10px; border-top-width: 2px; border-right-width: 2px; border-top-right-radius: 10px; }
+    .bl { bottom: -10px; left: -10px; border-bottom-width: 2px; border-left-width: 2px; border-bottom-left-radius: 10px; }
+    .br { bottom: -10px; right: -10px; border-bottom-width: 2px; border-right-width: 2px; border-bottom-right-radius: 10px; }
+
+    /* Stats Bar */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      background: var(--surface-color);
+      padding: 3rem;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.05);
+      margin: 4rem auto;
+      text-align: center;
+    }
+    .stat-num { font-size: 2.5rem; color: var(--cyan); font-weight: 700; margin-bottom: 0.5rem; }
+    .stat-label { color: var(--text-muted); font-size: 1rem; }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .card {
+      background: var(--surface-color);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .card:hover { transform: translateY(-10px); border-color: rgba(110, 231, 247, 0.2); }
+    .card:hover::before { opacity: 1; }
+    .skill-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+    .card h3 { margin-bottom: 0.5rem; font-size: 1.25rem; }
+    .card p { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+    .project-card {
+      background: var(--surface-color);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: all 0.3s ease;
+    }
+    .project-card:hover { transform: translateY(-10px); border-color: rgba(110, 231, 247, 0.2); }
+    .project-thumb {
+      height: 200px;
+      background: linear-gradient(135deg, #1e1e2f, #2d2b42);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 4rem;
+    }
+    .project-content { padding: 2rem; }
+    .project-title { font-size: 1.5rem; margin-bottom: 1rem; }
+    .project-desc { color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.95rem;}
+    .project-tags { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .p-tag { color: var(--cyan); background: rgba(110, 231, 247, 0.1); padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-family: var(--font-mono); }
+    .project-links { display: flex; gap: 1rem; }
+    .project-links a { color: var(--text-main); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+    .project-links a:hover { color: var(--cyan); }
+
+    /* Contact */
+    .contact-card {
+      background: var(--surface-color);
+      border: 1px solid rgba(110, 231, 247, 0.2);
+      border-radius: 24px;
+      padding: 5rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      max-w: 800px;
+      margin: 0 auto;
+    }
+    .contact-glow {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%; height: 100%;
+      background: radial-gradient(circle, rgba(167, 139, 250, 0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .social-links { display: flex; justify-content: center; gap: 2rem; margin-top: 3rem; }
+    .social-links a { color: var(--text-muted); text-decoration: none; font-size: 1.2rem; transition: color 0.3s; }
+    .social-links a:hover { color: var(--cyan); }
+
+    /* Footer */
+    footer { text-align: center; padding: 3rem; color: var(--text-muted); border-top: 1px solid rgba(255,255,255,0.05); }
+
+    /* Animations */
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(110, 231, 247, 0.4); }
+      70% { box-shadow: 0 0 0 6px rgba(110, 231, 247, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(110, 231, 247, 0); }
+    }
+    @keyframes glowPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+      50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* Responsive */
+    @media (max-width: 968px) {
+      .hero { flex-direction: column-reverse; text-align: center; padding-top: 6rem; gap: 3rem; }
+      .hero-heading { font-size: 3rem; }
+      .skill-tags { justify-content: center; }
+      .hero-cta { justify-content: center; }
+      .floating-badge { display: none; }
+      .stats { grid-template-columns: repeat(2, 1fr); padding: 2rem; }
+    }
+    @media (max-width: 480px) {
+      .stats { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .photo-frame { width: 100%; height: 350px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Particle Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="#" class="nav-logo mono">&lt;AshlinJeno /&gt;</a>
+    <div class="nav-links">
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="badge-open mono"><span class="dot"></span> Open to opportunities</div>
+      <h1 class="hero-heading">Building the future<br><span class="gradient-text">Ashlin Jeno M</span></h1>
+      <p class="hero-subtitle">Data Science & Machine Learning Engineer crafting intelligent algorithms and seamless full stack experiences.</p>
+      
+      <div class="skill-tags mono">
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Machine Learning</span>
+        <span class="skill-tag">Node.js</span>
+        <span class="skill-tag">RAG</span>
+        <span class="skill-tag">Computer Vision</span>
+      </div>
+
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View Projects &darr;</a>
+        <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="radial-glow"></div>
+      <div class="photo-frame">
+        <div class="brackets">
+          <div class="bracket tl"></div>
+          <div class="bracket tr"></div>
+          <div class="bracket bl"></div>
+          <div class="bracket br"></div>
+        </div>
+        <!-- IMPORTANT: The img tag below attempts to load public/profile.jpg. -->
+        <!-- If it fails, the placeholder div below it shows through. -->
+        <div class="photo-placeholder">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">&#129489;&#8205;&#128187;</div>
+          Add your photo here<br>
+          <span class="mono" style="font-size: 0.8rem; color: var(--cyan);">src="profile.jpg"</span>
+        </div>
+        <img src="profile.jpg" alt="Ashlin Jeno M" onerror="this.style.display='none'">
+      </div>
+      
+      <div class="floating-badge fb-1">&#9889; Full Stack Dev</div>
+      <div class="floating-badge fb-2">&#129302; AI Engineer</div>
+    </div>
+  </section>
+
+  <!-- Stats Bar -->
+  <section>
+    <div class="stats">
+      <div>
+        <div class="stat-num mono">1+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num mono">15+</div>
+        <div class="stat-label">Projects Built</div>
+      </div>
+      <div>
+        <div class="stat-num mono">10+</div>
+        <div class="stat-label">Technologies</div>
+      </div>
+      <div>
+        <div class="stat-num mono">100%</div>
+        <div class="stat-label">Passion Driven</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2>Core <span class="gradient-text">Expertise</span></h2>
+    <div class="skills-grid">
+      <div class="card">
+        <span class="skill-icon">&#129488;</span>
+        <h3>Machine Learning & AI</h3>
+        <p>Developing predictive models, deep learning networks, and intelligent data pipelines.</p>
+      </div>
+      <div class="card">
+        <span class="skill-icon">&#128065;&#65039;</span>
+        <h3>Computer Vision</h3>
+        <p>Image processing, object detection, and visual data interpretation using OpenCV.</p>
+      </div>
+      <div class="card">
+        <span class="skill-icon">&#9883;&#65039;</span>
+        <h3>Frontend (React)</h3>
+        <p>Building responsive, dynamic, and accessible user interfaces with React and Tailwind.</p>
+      </div>
+      <div class="card">
+        <span class="skill-icon">&#128640;</span>
+        <h3>Backend & APIs</h3>
+        <p>Designing robust RESTful APIs and server-side logic using Node.js and Python.</p>
+      </div>
+      <div class="card">
+        <span class="skill-icon">&#9728;&#65039;</span>
+        <h3>Cloud & DevOps</h3>
+        <p>Deploying scalable applications, containerization with Docker, and CI/CD pipelines.</p>
+      </div>
+      <div class="card">
+        <span class="skill-icon">&#128279;</span>
+        <h3>LLM Integration</h3>
+        <p>Implementing RAG architectures and integrating large language models into apps.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2>Featured <span class="gradient-text">Projects</span></h2>
+    <div class="projects-grid">
+      
+      <div class="project-card">
+        <div class="project-thumb">&#129302;</div>
+        <div class="project-content">
+          <h3 class="project-title">AI Vision Assistant</h3>
+          <p class="project-desc">A real-time object detection application using YOLOv8 and computer vision to analyze live video feeds.</p>
+          <div class="project-tags">
+            <span class="p-tag">Python</span>
+            <span class="p-tag">OpenCV</span>
+            <span class="p-tag">YOLO</span>
+          </div>
+          <div class="project-links">
+            <a href="#">GitHub &nearr;</a>
+            <a href="#">Live Demo &nearr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-thumb">&#128202;</div>
+        <div class="project-content">
+          <h3 class="project-title">Data Insights Dashboard</h3>
+          <p class="project-desc">Full-stack analytics dashboard providing interactive visualization of complex datasets using React and Python.</p>
+          <div class="project-tags">
+            <span class="p-tag">React</span>
+            <span class="p-tag">Node.js</span>
+            <span class="p-tag">Pandas</span>
+          </div>
+          <div class="project-links">
+            <a href="#">GitHub &nearr;</a>
+            <a href="#">Live Demo &nearr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-thumb">&#129488;</div>
+        <div class="project-content">
+          <h3 class="project-title">Smart RAG Engine</h3>
+          <p class="project-desc">An intelligent document retrieval and generation system leveraging custom LLMs and vector databases.</p>
+          <div class="project-tags">
+            <span class="p-tag">LangChain</span>
+            <span class="p-tag">VectorDB</span>
+            <span class="p-tag">Next.js</span>
+          </div>
+          <div class="project-links">
+            <a href="#">GitHub &nearr;</a>
+            <a href="#">Live Demo &nearr;</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="contact-card">
+      <div class="contact-glow"></div>
+      <h2 style="position: relative; z-index: 1;">Let's Build <span class="gradient-text">Something</span></h2>
+      <p style="color: var(--text-muted); margin-bottom: 2rem; position: relative; z-index: 1;">Currently open for new opportunities and exciting project collaborations.</p>
+      <a href="mailto:ashlinjeno1234@gmail.com" class="btn btn-primary" style="position: relative; z-index: 1; font-size: 1.1rem; padding: 1rem 2rem;">Send an Email</a>
+      
+      <div class="social-links mono" style="position: relative; z-index: 1;">
+        <a href="#">GitHub</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Twitter</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Ashlin Jeno M. All rights reserved. Designed with passion.</p>
+  </footer>
+
+  <!-- Scripts for Particle Canvas -->
+  <script>
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let particles = [];
+    let w, h;
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    
+    window.addEventListener('resize', resize);
+    resize();
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * w;
+        this.y = Math.random() * h;
+        this.vx = (Math.random() - 0.5) * 1;
+        this.vy = (Math.random() - 0.5) * 1;
+        this.radius = Math.random() * 2 + 1;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+
+        if (this.x < 0 || this.x > w) this.vx = -this.vx;
+        if (this.y < 0 || this.y > h) this.vy = -this.vy;
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(110, 231, 247, 0.5)';
+        ctx.fill();
+      }
+    }
+
+    function init() {
+      particles = [];
+      const isMobile = window.innerWidth < 768;
+      const numParticles = isMobile ? 30 : 55;
+      for (let i = 0; i < numParticles; i++) {
+        particles.push(new Particle());
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, w, h);
+      
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+        
+        for (let j = i; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          
+          if (distance < 140) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(110, 231, 247, ${0.2 - distance/140 * 0.2})`;
+            ctx.lineWidth = 1;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+
+    init();
+    animate();
+  </script>
+</body>
+</html>
